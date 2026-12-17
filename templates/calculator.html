@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}<h2>Кредитный калькулятор</h2>
+<div class="card"><form method="post"><div class="row">
+<label>Тип кредита<select name="kind">{% for k,m in limits.items() %}<option value="{{k}}" {{ 'selected' if d.kind==k }}>{{ {'consumer':'Потребительский','auto':'Автокредит','mortgage':'Ипотека'}[k] }} (до {{m}} мес.)</option>{% endfor %}</select></label>
+<label>Способ расчёта<select name="strategy"><option value="annuity">Аннуитетный</option><option value="differentiated" {{ 'selected' if d.strategy=='differentiated' }}>Дифференцированный</option></select></label>
+<label>Сумма, ₸<input name="amount" type="number" step="any" required value="{{ d.amount or '' }}"></label>
+<label>Ставка, % годовых<input name="rate" type="number" step="any" required value="{{ d.rate if d.rate is not none else '' }}"></label>
+<label>Срок, мес.<input name="months" type="number" required value="{{ d.months or '' }}"></label></div>
+<label class="ck"><input type="checkbox" name="insurance" {{ 'checked' if d.insurance }}> Страхование (1% от суммы)</label>
+<label class="ck"><input type="checkbox" name="commission" {{ 'checked' if d.commission }}> Комиссия за выдачу (0.5%)</label>
+<button name="action" value="calc">Рассчитать</button> <button class="sec" name="action" value="save">Сохранить в кабинет</button></form></div>
+{% if res %}<div class="grid"><div class="stat hl"><span>Первый платёж</span><b>{{ '{:,.2f}'.format(res.monthly) }} ₸</b></div>
+<div class="stat"><span>Всего к выплате</span><b>{{ '{:,.0f}'.format(res.total) }} ₸</b></div>
+<div class="stat"><span>Комиссии</span><b>{{ '{:,.0f}'.format(res.fees) }} ₸</b></div>
+<div class="stat hl"><span>Переплата</span><b>{{ '{:,.0f}'.format(res.overpayment) }} ₸</b></div></div>
+<h3>График платежей — {{ res.desc }}</h3><div class="card scroll"><table><tr><th>№</th><th>Платёж</th><th>Основной долг</th><th>Проценты</th><th>Остаток</th></tr>
+{% for r in res.rows %}<tr><td>{{r.n}}</td><td>{{r.payment}}</td><td>{{r.principal}}</td><td>{{r.interest}}</td><td>{{r.balance}}</td></tr>{% endfor %}</table></div>{% endif %}{% endblock %}

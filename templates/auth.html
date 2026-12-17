@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<div class="card auth"><h2>{{ title }}</h2>
+<form method="post"><label>Логин<input name="username" required autofocus></label>
+<label>Пароль<input name="password" type="password" required></label><button style="width:100%">{{ title }}</button></form>
+<p class="muted">{% if title == "Вход" %}Нет аккаунта? <a href="/register">Зарегистрироваться</a>{% else %}Уже есть аккаунт? <a href="/login">Войти</a>{% endif %}</p></div>{% endblock %}

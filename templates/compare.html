@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h2>Сравнение кредитных предложений</h2>
+<div class="card"><form method="post"><label>Тип кредита<select name="kind"><option value="consumer">Потребительский</option><option value="auto">Автокредит</option><option value="mortgage">Ипотека</option></select></label>
+{% for i in (1,2,3) %}<div class="row" style="grid-template-columns:90px 1fr 1fr 1fr;align-items:end"><b style="padding-bottom:22px">Банк {{i}}</b>
+<label>Сумма, ₸<input name="amount{{i}}" type="number" step="any"></label><label>Ставка, %<input name="rate{{i}}" type="number" step="any"></label><label>Срок, мес.<input name="months{{i}}" type="number"></label></div>{% endfor %}
+<p class="muted">Заполните минимум два предложения (аннуитетный расчёт).</p><button>Сравнить</button></form></div>
+{% if res %}<div class="card"><table><tr><th>Предложение</th><th>Платёж</th><th>Всего</th><th>Переплата</th></tr>
+{% for r in res %}<tr class="{{ 'best' if loop.index0==best }}"><td>Банк {{ loop.index }}: {{r.amount|int}} ₸, {{r.rate}}%, {{r.months}} мес.</td><td>{{ '{:,.2f}'.format(r.monthly) }}</td><td>{{ '{:,.0f}'.format(r.total) }}</td><td>{{ '{:,.0f}'.format(r.overpayment) }}</td></tr>{% endfor %}</table>
+<p>✅ Выгоднее всего <b>Банк {{ best+1 }}</b> — наименьшая переплата.</p></div>{% endif %}{% endblock %}

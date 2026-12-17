@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h2>Личный кабинет</h2>
+<div class="grid"><div class="stat hl"><span>Мои кредиты</span><b>{{ loans|length }}</b></div>
+<div class="stat"><span>Общая сумма</span><b>{{ '{:,.0f}'.format(loans|sum(attribute='amount')) }} ₸</b></div>
+<div class="stat"><span>Общая переплата</span><b>{{ '{:,.0f}'.format(loans|sum(attribute='overpayment')) }} ₸</b></div></div>
+<h3>🔔 Уведомления</h3>{% for n in notes %}<div class="flash {{ '' if n.is_read else 'new' }}">{{ n.msg }}</div>{% else %}<p class="muted">Пока нет уведомлений</p>{% endfor %}
+<h3>Мои кредиты</h3><div class="card">{% if loans %}<table><tr><th>№</th><th>Кредит</th><th>Сумма</th><th>Платёж</th><th>Переплата</th><th>Статус</th><th></th></tr>
+{% for l in loans %}<tr><td>{{l.id}}</td><td>{{l.desc}}</td><td>{{ '{:,.0f}'.format(l.amount) }}</td><td>{{ '{:,.2f}'.format(l.monthly) }}</td><td>{{ '{:,.0f}'.format(l.overpayment) }}</td>
+<td><span class="badge {{l.status}}">{{ {'draft':'Черновик','submitted':'Подана','approved':'Одобрена','closed':'Закрыта'}[l.status] }}</span></td>
+<td>{% if l.status != 'closed' %}<form method="post" action="/loan/{{l.id}}/advance"><button class="sm">Дальше →</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">Кредитов пока нет.</p><a class="btn" href="/calculator">Рассчитать кредит</a>{% endif %}</div>{% endblock %}

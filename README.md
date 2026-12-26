@@ -1,4 +1,4 @@
-# Smart Loan Calculator System (Lab 14-15, тема №16)
+# Smart Loan Calculator System 
 
 Запуск: `pip install flask` → `python app.py` → http://127.0.0.1:5000 · Тесты: `python tests.py`
 

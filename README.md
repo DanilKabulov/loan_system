@@ -1,6 +1,6 @@
 # Smart Loan Calculator System 
 
-Запуск: `pip install flask` → `python app.py` → http://127.0.0.1:5000 · Тесты: `python tests.py`
+Запуск: `pip install flask` → `python app.py` → http://127.0.0.1:5001 · Тесты: `python tests.py`
 
 ## Функции (6)
 1. Регистрация / вход / выход (пароли хешируются)  2. Личный кабинет (кредиты, статусы, уведомления)
